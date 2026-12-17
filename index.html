@@ -105,7 +105,7 @@
     <header class="relative min-h-[75vh] flex flex-col justify-center items-center text-center px-4 z-10 overflow-hidden pt-32 pb-16">
         <div class="hero-anim absolute w-[600px] h-[600px] bg-electric-blue rounded-full blur-[120px] opacity-5 -z-10"></div>
 
-        <p class="hero-text text-electric-blue font-mono text-sm tracking-widest mb-4 opacity-0 transform translate-y-4">VERSION 5.0.4</p>
+        <p class="hero-text text-electric-blue font-mono text-sm tracking-widest mb-4 opacity-0 transform translate-y-4">VERSION 5.1.0</p>
 
         <h1 class="hero-text text-4xl md:text-6xl lg:text-8xl font-display uppercase tracking-tighter leading-tight py-4 mb-6 opacity-0 transform translate-y-8">
             Master Your<br>
@@ -257,10 +257,112 @@
                 <div class="timeline-indicator w-full h-0 bg-electric-blue shadow-[0_0_15px_#2997FF]"></div>
             </div>
 
-            <!-- v5.0.4 — LATEST -->
+            <!-- v5.1.0 — LATEST -->
             <div class="log-entry relative grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
                 <div class="md:text-right md:pr-12">
                     <div class="inline-block px-3 py-1 border border-electric-blue text-electric-blue text-[10px] font-mono uppercase mb-4 shadow-[0_0_10px_rgba(41,151,255,0.3)]">Latest Release</div>
+                    <h3 class="text-4xl font-display uppercase mb-2">v5.1.0</h3>
+                    <p class="font-mono text-sm text-gray-500">DEC 16, 2026</p>
+                </div>
+                <div class="md:pl-12 relative">
+                    <div class="hidden md:block absolute left-[-5px] top-6 w-[10px] h-[10px] bg-electric-blue rounded-full shadow-[0_0_10px_#2997FF]"></div>
+                    <div class="tech-card p-8 rounded-xl border-t-4 border-t-electric-blue">
+                        <h4 class="text-xl font-bold mb-4 text-white">Extra Buttons &amp; Smoother Seeking</h4>
+                        <p class="text-gray-300 mb-6 leading-relaxed text-sm">
+                            Version 5.1.0 adds an optional second pair of skip buttons and improves fullscreen seeking, rapid keyboard taps, and recovery when YouTube replaces the player. The main popup layout, default two-button setup, and existing player-bar placement stay the same, and no new browser permissions are required.
+                        </p>
+                        <div class="space-y-8 text-sm">
+                            <div>
+                                <h5 class="font-mono text-xs uppercase tracking-widest text-electric-blue mb-3">Extra Buttons</h5>
+                                <ul class="space-y-3 text-gray-400">
+                                    <li>• Open <strong class="text-gray-200">Advanced Settings → Action &amp; Player Timing → View Settings → Extra Buttons</strong> to enable the second pair. It starts off and follows the main <strong class="text-gray-200">Button Skip Times</strong> switch.</li>
+                                    <li>• Set Extra Rewind and Extra Forward independently from 1 to 99 seconds (both default to 30 seconds). With the standard 10-second buttons, the order is <strong class="text-gray-200">−30 · −10 · +10 · +30</strong>.</li>
+                                    <li>• Smaller straight arrows sit close to the original curved arrows, with upright numbers in both directions. On the left, the rounded YouTube control background covers the whole group; the same button order works on the right.</li>
+                                    <li>• Extra buttons support clicks, press and hold, Enter, and Space, follow YouTube's auto-hide behavior, and show a focus outline for keyboard users.</li>
+                                </ul>
+                                <p class="text-gray-400 text-xs mt-4 leading-relaxed">
+                                    Thanks to <a href="https://github.com/NaloK7" target="_blank" rel="noopener noreferrer" class="text-electric-blue hover:text-white transition-colors">@NaloK7</a> for the original extra-buttons implementation and video demonstration in <a href="https://github.com/Laskco/YouTube-Fast-Forward-and-Rewind/pull/16" target="_blank" rel="noopener noreferrer" class="text-electric-blue hover:text-white transition-colors">PR #16</a>.
+                                </p>
+                            </div>
+
+                            <div>
+                                <h5 class="font-mono text-xs uppercase tracking-widest text-electric-blue mb-3">Fullscreen &amp; the Seekbar</h5>
+                                <ul class="space-y-3 text-gray-400">
+                                    <li>• Changed how YouTube's controls are revealed during fullscreen skips to reduce flashes of an older frame. The skip starts immediately and, where supported, waits for a frame near the destination before revealing controls, with a 100 ms fallback for paused or slow video.</li>
+                                    <li>• Rapid skips replace outdated frame callbacks and share the same fallback deadline, while the keyboard animation responds immediately.</li>
+                                    <li>• Kept the mouse movement that makes YouTube show its own seekbar and timestamp, using one small movement near the center of the player to avoid triggering timeline previews. Hidden controls can reappear even during the configured progress bar update delay.</li>
+                                    <li>• Removed the blur behind the fullscreen skip indicator to reduce rendering work over a changing video.</li>
+                                </ul>
+                            </div>
+
+                            <div>
+                                <h5 class="font-mono text-xs uppercase tracking-widest text-electric-blue mb-3">Keyboard Feedback &amp; Holds</h5>
+                                <ul class="space-y-3 text-gray-400">
+                                    <li>• Rapid taps in the same direction now produce a continuous sweep of brightness across the arrows without jitter or a solid flash.</li>
+                                    <li>• Single presses keep the original staggered animation, holding a key keeps the separate pulse, and arrows remain visible when reduced motion is enabled.</li>
+                                    <li>• Pressing a shortcut at the beginning or end of a video still gives visual feedback without adding zero-second skips to statistics.</li>
+                                    <li>• Fixed stuck repeats when a modifier changes before key release, and prevented OS key repeats from restarting a cancelled hold.</li>
+                                    <li>• Shortcuts continue working after interacting with player controls, while text fields inside web components and IME composition retain normal keyboard handling.</li>
+                                    <li>• Button holds track the pointer that started them, stop when released outside the button, and no longer trigger an extra skip after a repeat.</li>
+                                    <li>• Changing videos, scrubbing manually, losing focus, or hitting a playback error cancels active holds so a late release cannot skip into the next video.</li>
+                                </ul>
+                            </div>
+
+                            <div>
+                                <h5 class="font-mono text-xs uppercase tracking-widest text-electric-blue mb-3">Playback &amp; Buffering</h5>
+                                <ul class="space-y-3 text-gray-400">
+                                    <li>• Buffering Protection checks the player on each click, shortcut, and repeat (including while paused) to prevent repeated requests for unloaded footage while a seek is still pending.</li>
+                                    <li>• During a stall, a deliberate tap can still return to buffered footage. Blocked skips are discarded immediately and do not inflate statistics. Buffering Protection remains optional.</li>
+                                    <li>• Live streams with DVR now respect the moving playback window, allowing skips back into an available section after a long pause or across a gap when playable.</li>
+                                    <li>• Improved active-video selection during player swaps and ad transitions while ignoring hover previews, detached videos, invalid timestamps, and playback errors.</li>
+                                </ul>
+                            </div>
+
+                            <div>
+                                <h5 class="font-mono text-xs uppercase tracking-widest text-electric-blue mb-3">Player Reliability &amp; Performance</h5>
+                                <ul class="space-y-3 text-gray-400">
+                                    <li>• Restored missing or unresponsive buttons when YouTube rebuilds part of the control bar, clones controls, replaces the player, or loads the video late.</li>
+                                    <li>• Changing a timestamp or other URL parameter on the same video no longer interrupts a press, while navigating to a different video clears pending work.</li>
+                                    <li>• Reduced repeated page searches during caption, timestamp, and progress updates; player monitoring follows the active player and ignores extension button insertions.</li>
+                                    <li>• Limited pointer-release listeners to active presses and improved cleanup of timers, video listeners, and observers when controls are disabled or the page changes.</li>
+                                </ul>
+                            </div>
+
+                            <div>
+                                <h5 class="font-mono text-xs uppercase tracking-widest text-electric-blue mb-3">Settings &amp; Statistics</h5>
+                                <ul class="space-y-3 text-gray-400">
+                                    <li>• Extra button settings use the browser's existing sync storage alongside playback preferences, while skip statistics, diagnostic logs, and the popup's expanded state remain local.</li>
+                                    <li>• Closing the popup while editing a skip time or timing delay now saves the pending edit; clearing a numeric field restores its previous value, and presets and timing fields use consistent rounding and limits.</li>
+                                    <li>• Fixed a startup race that could leave shortcuts inactive when synced settings arrived during loading, and added retries for temporary storage failures while preserving the working configuration.</li>
+                                    <li>• Extension updates write only changed settings and remove only obsolete keys that are present, while processing updates and incoming skip totals in order.</li>
+                                    <li>• Long holds batch-save statistics every half second, pending counts flush when hiding or closing the tab, and failed writes retry at increasing intervals.</li>
+                                    <li>• Skips near a playback boundary count only the actual distance moved, and statistics resets skip discarded tabs with a 5-second timeout so a late reset cannot erase newer skips.</li>
+                                    <li>• Reading and cleaning the diagnostic log can no longer overwrite a concurrent entry, and the background script rejects invalid message actions.</li>
+                                </ul>
+                            </div>
+
+                            <div>
+                                <h5 class="font-mono text-xs uppercase tracking-widest text-electric-blue mb-3">Testing &amp; Maintenance</h5>
+                                <ul class="space-y-3 text-gray-400">
+                                    <li>• Expanded the automated suite from 25 to 43 tests covering fullscreen timing, live playback, buffering, button placement, pointer handling, settings recovery, and statistics.</li>
+                                    <li>• Added <code class="text-xs bg-white/10 px-1 py-0.5 rounded font-mono">npm run test:player</code> for a muted local Chromium player with simulated navigation, ad transitions, keyboard input, animation, and popup edits.</li>
+                                    <li>• Added <code class="text-xs bg-white/10 px-1 py-0.5 rounded font-mono">npm run test:fullscreen</code> for muted Chromium checks against YouTube comparing presented video timestamps, the native player clock, and skip totals during paused and playing fullscreen seeks.</li>
+                                    <li>• Updated ESLint, the Firefox add-on linter, Fallow, and related development dependencies, and documented both browser checks in the README.</li>
+                                </ul>
+                            </div>
+
+                            <div class="pt-6 border-t border-white/10">
+                                <p class="text-gray-300 leading-relaxed">Reload any YouTube tabs that were already open after installing the update.</p>
+                                <a href="https://github.com/Laskco/YouTube-Fast-Forward-and-Rewind/releases/tag/FastForward5.1.0" class="inline-flex mt-4 font-mono text-xs uppercase tracking-widest text-electric-blue hover:text-white transition-colors">View GitHub Release →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- v5.0.4 -->
+            <div class="log-entry relative grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+                <div class="md:text-right md:pr-12">
                     <h3 class="text-4xl font-display uppercase mb-2">v5.0.4</h3>
                     <p class="font-mono text-sm text-gray-500">JUL 29, 2026</p>
                 </div>
