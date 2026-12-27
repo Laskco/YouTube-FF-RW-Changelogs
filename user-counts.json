@@ -1,10 +1,10 @@
 {
   "chrome": {
     "users": 1000,
-    "updatedAt": "2026-12-06T17:59:26.268Z"
+    "updatedAt": "2026-12-27T16:21:09.360Z"
   },
   "firefox": {
-    "users": 1015,
-    "updatedAt": "2026-12-20T15:19:42.875Z"
+    "users": 1014,
+    "updatedAt": "2026-12-27T16:21:09.566Z"
   }
 }
